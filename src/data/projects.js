@@ -7,21 +7,7 @@
  * mediaType ('image' | 'video' | 'mixed'), featured, displayOrder.
  * year and location are optional and should only be included when verified.
  */
-import { imageAssetManifest } from './imageAssetManifest'
-
-export const projects = [
-  {
-    id: 'group-choreography-rehearsal',
-    title: 'Group Choreography Rehearsal',
-    category: 'Choreography',
-    shortDescription: 'A group practices a coordinated dance sequence together.',
-    image: imageAssetManifest.portfolio.groupRehearsal,
-    imageAlt: 'A group practicing a coordinated dance movement in a bright room',
-    mediaType: 'image',
-    featured: true,
-    displayOrder: 1,
-  },
-]
+export const projects = []
 
 export const portfolioContent = {
   eyebrow: 'Selected Work',

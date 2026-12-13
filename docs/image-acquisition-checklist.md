@@ -1,6 +1,20 @@
 # Final image acquisition checklist
 
-This checklist matches the current JPG manifest and rendered sections. Upload approved JPEG files directly into the listed folders under `public/images/`; the website reads them at `/images/...jpg`. No image-format conversion is required. Keep original camera files backed up and do not replace them with web exports.
+This checklist covers the current JPG/JPEG manifest and rendered sections. Upload approved JPEG files directly into the listed folders under `public/images/`; the website reads them at `/images/...jpg` or `/images/...jpeg`. Keep original camera files backed up separately.
+
+See [media-inventory.md](./media-inventory.md) for measured dimensions, codecs, file sizes, current usage, and playback notes.
+
+## Current supplied media
+
+- Hero desktop and About portrait photographs are configured.
+- All five Dance Styles photographs are supplied and configured. Superseded Semi-Classical and Waacking duplicates have been removed; the current images are `sami-classical.jpeg` and `wracking.jpeg`.
+- The Bollywood Dance Styles card has its supplied portrait photo. No separate Portfolio project photo is currently configured.
+- The college event photograph appears in the Gallery. The unused College Events video file was removed.
+- All six supplied celebrity photographs appear in the Gallery under the Celebrities filter.
+- Three wedding choreography photographs are in the Gallery.
+- The School and Bollywood videos appear on their service cards; two client review videos appear in Client Reviews. The Video Showcase section is not currently rendered.
+- The Bollywood video is HEVC (`hvc1`) and did not load in the Chromium browser used for validation. A broadly compatible H.264 (`avc1`) version is still needed for reliable playback in browsers without HEVC support.
+- No Wedding choreography video is configured or present.
 
 ## Required photographs
 
@@ -12,26 +26,27 @@ This checklist matches the current JPG manifest and rendered sections. Upload ap
 | 2 | `public/images/hero/hero-main-mobile.jpg` | Hero, screens ≤767 px | **Essential file/crop**; same essential photograph as No. 1 | 1600 × 2000 px, 4:5 portrait | A separately composed portrait crop/export from the approved Hero capture, prioritizing Anshi’s face and recognizable movement. Frame vertically with safe space around the body/arms; keep the subject near the center so the portrait `object-fit: cover` composition holds across phone sizes. | Separate mobile **crop/export required**; a separate photo shoot is not required if the source framing supports it. The responsive `<picture>` falls back to the desktop JPG if this file is absent or fails. |
 | 3 | `public/images/about/about-portrait.jpg` | About | **Essential** | 1800 × 2400 px, 3:4 portrait | A warm, confident, professional portrait of Anshi, chest- or waist-up, with a calm natural expression. Keep her face clear and well lit; use an uncluttered, dark or neutral background and soft directional light consistent with the editorial design. Avoid props or styling that suggest unverified credentials. | No separate mobile file required. The section uses a portrait frame; place the face in the upper-middle safe area. |
 
-## Optional photographs to populate styles and services
+## Supplied Dance Styles photographs and optional service photographs
 
-These are recommended for a richer image-backed Services and Dance Styles presentation, but the site’s designed fallbacks are valid until real, approved photos are available.
+The five supplied Dance Styles photos are configured. Service cards currently use their choreography videos; the optional stills below would be separate contextual photos, not replacements for the videos.
 
 | No. | Exact filename and destination | Website section | Priority | Recommended dimensions and ratio | Photograph, composition, and framing | Mobile crop / reuse |
 |---:|---|---|---|---|---|---|
-| 4 | `public/images/dance-styles/dance-bollywood.jpg` | Dance Styles — Bollywood; Services — Bollywood choreography | Optional | 2400 × 3000 px, 4:5 portrait | An expressive, energetic Bollywood dance moment with Anshi clearly identifiable as the subject. Capture a full-body pose with face, hands, and feet visible; use controlled color and a clean stage or studio backdrop. Leave enough margins for the varied card crops. | One portrait master can serve both sections; no separate mobile crop. This is intentionally reused in the Bollywood service card. |
-| 5 | `public/images/dance-styles/dance-western.jpg` | Dance Styles — Western | Optional | 2400 × 3000 px, 4:5 portrait | A clear contemporary/Western movement with a readable full-body silhouette, extended line or flowing gesture. Use simple studio/stage surroundings and directional light that separates Anshi from the background. | No separate mobile crop; leave arm/leg clearance for `object-fit: cover`. |
-| 6 | `public/images/dance-styles/dance-semi-classical.jpg` | Dance Styles — Semi-Classical | Optional | 2400 × 3000 px, 4:5 portrait | A graceful semi-classical-inspired pose or movement, only if it represents Anshi’s actual practice. Keep the expressive hands, face, and body line visible; use warm, restrained light and background. | No separate mobile crop; allow space around hands and costume. |
-| 7 | `public/images/dance-styles/dance-hip-hop.jpg` | Dance Styles — Hip-Hop | Optional | 2400 × 3000 px, 4:5 portrait | A confident, grounded Hip-Hop movement with clear full-body shape and energy. Use an uncluttered studio or genuine performance setting, crisp lighting, and enough room around the pose. | No separate mobile crop; retain the complete movement silhouette in the center-safe area. |
-| 8 | `public/images/dance-styles/dance-waacking.jpg` | Dance Styles — Waacking | Optional | 2400 × 3000 px, 4:5 portrait | A Waacking pose that makes the expressive arm patterns unmistakable. Frame at three-quarter or full-body with both arms/hands inside the image and generous edge clearance; choose a clean background and light that defines the arms. | No separate mobile crop; keep arm lines and hands within the safe area. |
-| 9 | `public/images/services/service-wedding-sangeet.jpg` | Services — Wedding Choreography | Optional | 2400 × 1800 px, 4:3 landscape | A genuine Sangeet/wedding choreography rehearsal or performance. Show a readable couple or group movement; photograph the dance rather than event décor. Identify Anshi’s role only if confirmed, and obtain permissions for identifiable participants. | No separate mobile file; keep the main people and movement centered for card crops. May also appear in Gallery if its context is verified. |
-| 10 | `public/images/services/service-school-group-rehearsal.jpg` | Services — School Annual Function Choreography | Optional | 2400 × 1800 px, 4:3 landscape | A genuine student-group rehearsal or performance in an actual school/annual-function context. Show formation and coordinated movement; include Anshi only if she was actually present. Obtain organizer and participant permissions; if identifiable subjects are minors, obtain appropriate guardian permissions. | No separate mobile file; use a wide, centered formation. May be used in Gallery only with accurate context and permissions. |
-| 11 | `public/images/services/service-live-show-stage.jpg` | Services — Live Show Choreography | Optional | 2400 × 1600 px, 3:2 landscape | A real stage performance with a clearly readable dancer or group and enough of the stage to establish performance context. Expose for faces and movement rather than lighting effects alone. Do not present generic stage imagery as Anshi’s work. | No separate mobile file; keep the principal subject near center for the card crop. |
-| 12 | `public/images/services/service-personal-dance-class.jpg` | Services — Personal Dance Classes | Optional | 2400 × 1800 px, 4:3 landscape | A candid, genuine teaching moment: Anshi demonstrating or guiding movement with a consenting student/participant. Keep both instructor and learner visible in a real practice setting; do not imply a testimonial or client relationship beyond what is confirmed. | No separate mobile file; center both people. May be reused in Gallery as behind-the-scenes only if accurately captioned and permitted. |
-| 13 | `public/images/services/service-music-video-set.jpg` | Services — Music Album and Movie Song Choreography | Optional | 2400 × 1600 px, 3:2 landscape | A genuine choreography rehearsal or production moment for music/video/film-song work. Show movement and a camera/set only if one was actually present. Do not add a title, production credit, or claim unless verified. | One image intentionally serves both related service cards. No separate mobile crop; keep the action central. |
+| 4 | `public/images/dance-styles/bollywood.jpeg` | Dance Styles — Bollywood | Supplied | 872 × 1052 px, portrait | The supplied photo shows a solo dancer in a red-and-black costume performing a Bollywood pose. | The card uses a portrait crop. A separate Portfolio photo can be added later if it represents verified work. |
+| 5 | `public/images/dance-styles/western.jpeg` | Dance Styles — Western | Supplied | 788 × 1084 px, portrait | The supplied photo shows a dancer in red holding an extended pose. | No separate mobile crop is configured. |
+| 6 | `public/images/dance-styles/sami-classical.jpeg` | Dance Styles — Semi-Classical | Supplied | 772 × 1332 px, portrait | The supplied photo shows a dancer in black and red holding a semi-classical-inspired pose. | No separate mobile crop is configured. |
+| 7 | `public/images/dance-styles/hiphop.jpeg` | Dance Styles — Hip-Hop | Supplied | 840 × 1060 px, portrait | The supplied photo shows a dancer holding a grounded Hip-Hop pose on stage. | No separate mobile crop is configured. |
+| 8 | `public/images/dance-styles/wracking.jpeg` | Dance Styles — Waacking | Supplied | 712 × 1312 px, portrait | The supplied photo shows a dancer in black and white performing an expressive arm pose. | No separate mobile crop is configured. |
+| 9 | `public/images/services/service-wedding-sangeet.jpg` | Future Services — Wedding Choreography | Optional; no Wedding service card is configured | 2400 × 1800 px, 4:3 landscape | A genuine Sangeet/wedding choreography rehearsal or performance. Show a readable couple or group movement; photograph the dance rather than event décor. Identify Anshi’s role only if confirmed, and obtain permissions for identifiable participants. | No separate mobile file; keep the main people and movement centered for card crops. May also appear in Gallery if its context is verified. |
+| 10 | `public/images/services/service-school-group-rehearsal.jpg` | Gallery — School Stage Performance | Supplied | 2400 × 1800 px recommended; current image is 1028 × 592 px | A genuine student-group performance in a school context. Show formation and coordinated movement; include Anshi only if she was actually present. Obtain organizer and participant permissions; if identifiable subjects are minors, obtain appropriate guardian permissions. | No separate mobile file; use a wide, centered formation. Used in Gallery with an accurate caption. |
+| 11 | `public/images/services/service-live-show-stage.jpg` | Services — Live Show Choreography | Optional still; video supplied | 2400 × 1600 px, 3:2 landscape | A real stage performance with a clearly readable dancer or group and enough of the stage to establish performance context. Expose for faces and movement rather than lighting effects alone. Do not present generic stage imagery as Anshi’s work. | No separate mobile file; keep the principal subject near center for the card crop. |
+| 12 | `public/images/services/service-personal-dance-class.jpg` | Services — Personal Dance Classes | Optional still; video supplied | 2400 × 1800 px, 4:3 landscape | A candid, genuine teaching moment: Anshi demonstrating or guiding movement with a consenting student/participant. Keep both instructor and learner visible in a real practice setting; do not imply a testimonial or client relationship beyond what is confirmed. | No separate mobile file; center both people. May be reused in Gallery as behind-the-scenes only if accurately captioned and permitted. |
+| 13 | `public/images/services/service-music-video-set.jpg` | Services — Movie/Music Choreography | Optional still; video supplied | 2400 × 1600 px, 3:2 landscape | A genuine choreography rehearsal or production moment for music/video/film-song work. Show movement and a camera/set only if one was actually present. Do not add a title, production credit, or claim unless verified. | One image serves the combined service card. No separate mobile crop; keep the action central. |
+| 14 | `public/images/services/service-zumba-class.jpg` | Services — Zumba | Optional still; video supplied | 2400 × 1600 px, 3:2 landscape | A genuine Zumba group session with energetic movement visible. Obtain appropriate participant permissions and avoid implying credentials or health outcomes not confirmed. | No separate mobile file; keep the group centered for the card crop. |
 
 ## Conditional portfolio and gallery photographs
 
-Portfolio and Gallery currently contain no entries, so no additional image is required to preserve their empty states. Add imagery only when it represents real, approved work and the accompanying label is accurate.
+The Gallery now contains the supplied school performance, college event, and three wedding photographs. Portfolio is not currently rendered and has no project data or image. Add a verified image and details when that section is restored.
 
 | No. | Exact filename and destination | Section | Priority | Recommended dimensions and ratio | Use and reuse |
 |---:|---|---|---|---|---|
@@ -43,18 +58,9 @@ Portfolio and Gallery currently contain no entries, so no additional image is re
 | 19 | `public/images/video-thumbnails/video-wedding-sangeet-thumbnail.jpg` | Video Showcase | Optional; only with a real video entry | 1280 × 720 px, 16:9 | A frame from actual Sangeet footage with movement/group formation visible and permissions confirmed. |
 | 20 | `public/images/video-thumbnails/video-semi-classical-thumbnail.jpg` | Video Showcase | Optional; only with a real video entry | 1280 × 720 px, 16:9 | A frame from actual semi-classical footage with hands and movement readable. |
 
-Video thumbnails are stills from video rather than additional unique photo shoots. The Video Showcase loads the external player only after a visitor opens a video. No thumbnail is currently needed while its data array is empty.
+Service-card videos and review videos use `preload="none"`; footage is not preloaded while the page is idle. Video Showcase is not currently rendered and can be restored later.
 
 The Gallery has no fixed image-file manifest: it consumes approved image paths from its data entries. Reuse suitable images from the checklist rather than arranging a second set solely for Gallery. Add a dedicated Gallery photograph only if it contributes a distinct, real moment not already represented.
-
-## Existing supplied photograph review
-
-`src/assets/hero-main-desktop.jpg` is an existing 4905 × 3270 px (3:2) outdoor group portrait, approximately 3.62 MB. It is not configured in the image manifest.
-
-- **Hero:** Not recommended. The image is a posed group composition, not a clear solo dance subject; the people fill the lower frame and would compete with the Hero text, while a portrait crop would cut through the group.
-- **About:** Not recommended as the main portrait because it does not isolate a single person. Do not identify anyone in it as Anshi without confirmation.
-- **Gallery:** Potentially suitable as a documentary/group image if the event/context, identities where named, and image permissions are confirmed. If published without those details, caption it only with verifiable visible facts.
-- **Handling:** Do not move, edit, delete, or automatically configure this source file. Keep its original intact.
 
 ## Folder structure and upload order
 
@@ -66,11 +72,11 @@ public/images/
   about/
     about-portrait.jpg
   dance-styles/
-    dance-bollywood.jpg
-    dance-western.jpg
-    dance-semi-classical.jpg
-    dance-hip-hop.jpg
-    dance-waacking.jpg
+    bollywood.jpeg
+    western.jpeg
+    sami-classical.jpeg
+    hiphop.jpeg
+    wracking.jpeg
   services/
     service-wedding-sangeet.jpg
     service-school-group-rehearsal.jpg
@@ -92,8 +98,8 @@ Upload in this order:
 
 1. `hero-main-desktop.jpg`, then its `hero-main-mobile.jpg` crop.
 2. `about-portrait.jpg`.
-3. Optional dance-style images, starting with `dance-bollywood.jpg`.
-4. Optional service images: wedding/Sangeet, school group, live show, personal class, then music/film.
+3. Optional service-context images: school group, live show, personal class, then music/film. The five Dance Styles images are already supplied.
+4. Add a Wedding/Sangeet service photo only if a Wedding service card is configured.
 5. Add Portfolio photos only with actual, approved work and verified details.
 6. Add video thumbnail stills only alongside real video entries.
 
@@ -101,12 +107,10 @@ Deliver ordinary JPG/JPEG directly. The dimension guidance is a target, not a re
 
 ## Totals and current status
 
-- **Essential unique photographs:** 2 (Hero capture and About portrait).
-- **Essential JPG files:** 3 (Hero desktop, Hero mobile crop/export, About portrait).
-- **Optional core unique photographs recommended:** 10 (five dance-style captures, including Bollywood; and five distinct service-context captures, excluding Bollywood because it reuses the Bollywood image).
-- **Total unique photographs recommended for the populated core:** 12.
-- **Additional optional portfolio photographs:** up to 4, only for distinct verified work; reuse a core photo when truthful.
-- **Video thumbnails:** 3 optional stills, only if matching real videos are added; these do not increase the unique photograph count.
-- **Existing asset:** `src/assets/hero-main-desktop.jpg`; not a Hero/About image, and only a possible Gallery image after context and permission checks.
-- **Missing:** Both planned Hero JPGs and About portrait, all five planned dance-style image files, and all five distinct service-context image files. No portfolio or video entries/thumbnails are currently required.
+- **Configured unique photographs:** 18 in currently rendered sections (Hero, About, five Dance Styles, school stage, college event, six celebrity photos, and three wedding photographs).
+- **Thumbnail images:** 8 posters are used by videos (six service videos and two client reviews).
+- **Publicly configured video files:** 8 (six service videos and two client reviews); no Wedding choreography video is present.
+- **Missing Dance Styles photographs:** None.
+- **Optional service photographs:** Separate stills for Live Show, Personal Dance Classes, Movie/Music, and Zumba; the configured service cards already use their supplied videos.
+- **Optional:** A dedicated mobile Hero crop and future verified Portfolio photographs.
 

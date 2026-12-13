@@ -1,0 +1,17 @@
+version: 1
+findings:
+  - id: "javascript-dependencies::c2c7266fd4e2"
+    skill: "javascript-dependencies"
+    source: "javascript-dependencies"
+    severity: "info"
+    title: "JavaScript/TypeScript dependency updates"
+    location: "(unknown)"
+    line: null
+    first_seen: "2026-12-13T09:03:58.524Z"
+    last_seen: "2026-12-13T09:03:58.524Z"
+    state: "new"
+    state_changed_at: "2026-12-13T09:03:58.524Z"
+    state_reason: ""
+    rationale: "C:\\Users\\gupta\\OneDrive\\Desktop\\Projects\\Portfolios\\Anshi Portfolio\\Anshi\\anshi-portfolio\\.github\\modernize\\.memory\\runs\\20261213090335\\javascript\\js-assessment-report.md"
+    runs:
+      - "20261213090335"

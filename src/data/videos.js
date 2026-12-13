@@ -7,13 +7,6 @@ import { videoAssetManifest } from './videoAssetManifest'
  * Choreography videos are served locally from the public/videos directory.
  */
 export const videos = [
-  ...videoAssetManifest.wedding.map((video) => ({
-    ...video,
-    category: 'Wedding & Sangeet',
-    localSrc: video.src,
-    thumbnailAlt: video.thumbnailAlt,
-    featured: video.displayOrder === 1,
-  })),
   ...videoAssetManifest.school.map((video) => ({
     ...video,
     category: 'School Choreography',
@@ -26,14 +19,13 @@ export const videos = [
 export const testimonials = videoAssetManifest.reviews
 
 export const videoCategories = [
-  'Wedding & Sangeet',
   'School Choreography',
 ]
 
 export const videoContent = {
   eyebrow: 'The Art of Movement',
   heading: 'Choreography in Motion',
-  description: 'Wedding & Sangeet and school choreography videos.',
+  description: 'A school performance, shaped through movement and music.',
   emptyHeading: 'Choreography films will appear here.',
-  emptyDescription: 'Wedding & Sangeet and school choreography videos will be featured when available.',
+  emptyDescription: 'New choreography films will be featured here.',
 }

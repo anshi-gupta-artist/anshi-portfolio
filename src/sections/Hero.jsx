@@ -1,7 +1,8 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import ImageWithFallback from '../components/ImageWithFallback'
 import { brand, hero } from '../data/siteConfig'
+import { useSingleVideoPlayback } from '../hooks/useSingleVideoPlayback'
 
 /* ─── Animation variants ──────────────────────────────────── */
 const fadeUp = (delay = 0) => ({
@@ -91,24 +92,35 @@ function HeroPlaceholder() {
 }
 
 /* ─── Hero image background ───────────────────────────────── */
+function HeroVideo({ onError }) {
+  const videoRef = useSingleVideoPlayback()
+
+  return (
+    <video
+      ref={videoRef}
+      autoPlay
+      muted
+      loop
+      playsInline
+      poster={hero.imageSrc || undefined}
+      aria-hidden="true"
+      onError={onError}
+      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: hero.imagePosition }}
+    >
+      <source src={hero.videoSrc} type="video/mp4" />
+    </video>
+  )
+}
+
 function HeroBackground({ reducedMotion }) {
+  const [videoFailed, setVideoFailed] = useState(false)
+
   if (hero.type === 'video' && hero.videoSrc) {
     return (
       <>
-        {!reducedMotion && (
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={hero.imageSrc || undefined}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: hero.imagePosition }}
-          >
-            <source src={hero.videoSrc} type="video/mp4" />
-          </video>
-        )}
+        {!reducedMotion && !videoFailed && <HeroVideo onError={() => setVideoFailed(true)} />}
         {/* Fallback image for reduced-motion or video failure */}
-        {(reducedMotion || !hero.videoSrc) && hero.imageSrc && (
+        {(reducedMotion || videoFailed) && hero.imageSrc && (
           <ImageWithFallback
             src={hero.imageSrc}
             mobileSrc={hero.imageSrcMobile}

@@ -7,11 +7,11 @@ import { submitEnquiry } from '../services/contactSubmission'
 const ENQUIRY_TYPES = [
   'Wedding / Sangeet Choreography',
   'Bollywood Choreography',
-  'School Annual Function',
+  'School Choreography',
   'Live Show',
   'Personal Dance Classes',
-  'Music Album',
-  'Movie Song',
+  'Movie/Music Choreography',
+  'Zumba',
   'Other Collaboration',
 ]
 
@@ -33,11 +33,13 @@ function getServiceSelection() {
     const normalized = service.toLowerCase()
     if (normalized.includes('wedding')) return 'Wedding / Sangeet Choreography'
     if (normalized.includes('bollywood')) return 'Bollywood Choreography'
-    if (normalized.includes('school') || normalized.includes('annual')) return 'School Annual Function'
+    if (normalized.includes('school') || normalized.includes('annual')) return 'School Choreography'
     if (normalized.includes('live show')) return 'Live Show'
     if (normalized.includes('personal') || normalized.includes('class')) return 'Personal Dance Classes'
-    if (normalized.includes('music album')) return 'Music Album'
-    if (normalized.includes('movie') || normalized.includes('film')) return 'Movie Song'
+    if (normalized.includes('movie') || normalized.includes('music') || normalized.includes('film')) {
+      return 'Movie/Music Choreography'
+    }
+    if (normalized.includes('zumba')) return 'Zumba'
     return ''
   } catch {
     return ''

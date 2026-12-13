@@ -168,7 +168,7 @@ export default function DanceStyles() {
                 animate={gridInView ? 'visible' : 'hidden'}
                 className="ds-bollywood"
               >
-                <DanceStyleCard style={bollywood} size="large" showDescription />
+                <DanceStyleCard style={bollywood} size="large" showDescription fillContainer />
               </motion.div>
 
               {/* Western — tall complementary */}
@@ -178,41 +178,39 @@ export default function DanceStyles() {
                 animate={gridInView ? 'visible' : 'hidden'}
                 className="ds-western"
               >
-                <DanceStyleCard style={western} size="tall" showDescription />
+                <DanceStyleCard style={western} size="tall" showDescription fillContainer />
               </motion.div>
             </div>
 
-            {/* ── ROW 2: Semi-Classical (wide) + Hip-Hop + Waacking ── */}
+            {/* ── ROW 2: Three portrait cards ── */}
             <div className="ds-row-2">
 
-              {/* Semi-Classical — wide featured */}
+              {/* Semi-Classical portrait */}
               <motion.div
                 variants={reduced ? {} : revealCard(0.08)}
                 initial="hidden"
                 animate={gridInView ? 'visible' : 'hidden'}
                 className="ds-semi-classical"
               >
-                <DanceStyleCard style={semiClassical} size="wide" showDescription />
+                <DanceStyleCard style={semiClassical} size="portrait" showDescription />
               </motion.div>
 
-              {/* Hip-Hop + Waacking stacked */}
+              {/* Hip-Hop and Waacking portraits */}
               <div className="ds-stack">
                 <motion.div
                   variants={reduced ? {} : revealCard(0.18)}
                   initial="hidden"
                   animate={gridInView ? 'visible' : 'hidden'}
-                  style={{ flex: 1 }}
                 >
-                  <DanceStyleCard style={hipHop} size="square" showDescription />
+                  <DanceStyleCard style={hipHop} size="portrait" showDescription />
                 </motion.div>
 
                 <motion.div
                   variants={reduced ? {} : revealCard(0.28)}
                   initial="hidden"
                   animate={gridInView ? 'visible' : 'hidden'}
-                  style={{ flex: 1 }}
                 >
-                  <DanceStyleCard style={waacking} size="square" showDescription />
+                  <DanceStyleCard style={waacking} size="portrait" showDescription />
                 </motion.div>
               </div>
             </div>

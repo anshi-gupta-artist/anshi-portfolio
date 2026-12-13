@@ -57,7 +57,7 @@ export const contactDetails = {
 
 export const hero = {
   eyebrow: 'The Art of Movement',
-  ctaPrimary: { label: 'Explore My Work', href: '#portfolio' },
+  ctaPrimary: { label: 'Explore Dance Styles', href: '#dance-styles' },
   ctaSecondary: { label: "Let's Connect", href: '#contact' },
   scrollLabel: 'Scroll to explore',
 
@@ -95,8 +95,6 @@ export const navLinks = [
   { label: 'About',        href: '#about' },
   { label: 'Services',     href: '#services' },
   { label: 'Dance Styles', href: '#dance-styles' },
-  { label: 'Portfolio',    href: '#portfolio' },
-  { label: 'Videos',       href: '#videos' },
   { label: 'Reviews',      href: '#testimonials' },
   { label: 'Gallery',      href: '#gallery' },
   { label: 'Contact',      href: '#contact' },

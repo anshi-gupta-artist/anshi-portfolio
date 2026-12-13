@@ -4,6 +4,7 @@ import { ArrowUpRight, Play, X } from 'lucide-react'
 import Container from '../components/Container'
 import ImageWithFallback, { MediaPlaceholder } from '../components/ImageWithFallback'
 import { videoCategories, videoContent, videos } from '../data/videos'
+import { useSingleVideoPlayback } from '../hooks/useSingleVideoPlayback'
 
 function getVideoSource(video) {
   if (typeof video.localSrc === 'string' && /^\/videos\/[a-zA-Z0-9_./-]+\.mp4$/.test(video.localSrc)) {
@@ -86,6 +87,7 @@ function VideoEmptyState() {
 function VideoPlayerModal({ video, onClose, reducedMotion }) {
   const closeRef = useRef(null)
   const dialogRef = useRef(null)
+  const videoRef = useSingleVideoPlayback()
   const source = useMemo(() => getVideoSource(video), [video])
 
   useEffect(() => {
@@ -175,8 +177,8 @@ function VideoPlayerModal({ video, onClose, reducedMotion }) {
           </div>
 
           {source?.localSrc ? (
-            <div className="videos-player-frame">
-              <video controls playsInline preload="metadata" poster={video.thumbnail || undefined}>
+            <div className="videos-player-frame videos-player-frame-local">
+              <video ref={videoRef} controls playsInline preload="none">
                 <source src={source.localSrc} type="video/mp4" />
                 Your browser does not support HTML video.
               </video>

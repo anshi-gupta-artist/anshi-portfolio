@@ -1,0 +1,59 @@
+{
+  "input_name": "JavaScript/TypeScript dependency updates",
+  "analysis_method": "npm-check-updates",
+  "status": "success",
+  "result": {
+    "finding": "7 dependency update(s) available",
+    "confidence": "high",
+    "evidence": [
+      "C:\\Users\\gupta\\OneDrive\\Desktop\\Projects\\Portfolios\\Anshi Portfolio\\Anshi\\anshi-portfolio\\.github\\modernize\\.memory\\runs\\20261213090335\\javascript\\js-assessment-report.md"
+    ],
+    "values": [
+      {
+        "category": "Updates",
+        "package": "@types/react",
+        "current": "^19.3.0",
+        "latest": "^19.3.3"
+      },
+      {
+        "category": "Updates",
+        "package": "@vitejs/plugin-react",
+        "current": "^6.3.0",
+        "latest": "^6.3.1"
+      },
+      {
+        "category": "Updates",
+        "package": "vite",
+        "current": "^8.4.0",
+        "latest": "^8.4.2"
+      },
+      {
+        "category": "Updates",
+        "package": "firebase",
+        "current": "^13.4.0",
+        "latest": "^13.5.0"
+      },
+      {
+        "category": "Updates",
+        "package": "lucide-react",
+        "current": "^1.82.0",
+        "latest": "^1.91.0"
+      },
+      {
+        "category": "Updates",
+        "package": "oxlint",
+        "current": "^1.94.0",
+        "latest": "^1.97.0"
+      },
+      {
+        "category": "Updates",
+        "package": "framer-motion",
+        "current": "^14.14.0",
+        "latest": "^15.0.2"
+      }
+    ]
+  },
+  "execution_time_seconds": 0,
+  "timestamp": "2026-12-13T09:03:50.438Z",
+  "run_id": "20261213090335"
+}

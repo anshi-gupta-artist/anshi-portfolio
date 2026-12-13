@@ -14,7 +14,7 @@ export const danceStyles = [
     description:
       'Colourful, expressive choreography inspired by the energy of Bollywood music, storytelling and performance.',
     image: imageAssetManifest.danceStyles.bollywood,
-    imageAlt: 'Anshi Gupta performing expressive Bollywood choreography',
+    imageAlt: 'Dancer in a red-and-black costume performing a Bollywood dance pose',
     displayOrder: 1,
   },
   {
@@ -25,7 +25,7 @@ export const danceStyles = [
     description:
       'Contemporary movement and modern dance expression shaped by rhythm, creativity and individual style.',
     image: imageAssetManifest.danceStyles.western,
-    imageAlt: 'Dynamic contemporary Western dance movement choreographed by Anshi Gupta',
+    imageAlt: 'Dancer in a red outfit holding an extended contemporary dance pose',
     displayOrder: 2,
   },
   {
@@ -36,7 +36,7 @@ export const danceStyles = [
     description:
       'An expressive blend of classical-inspired movement and contemporary presentation, celebrating grace, rhythm and storytelling.',
     image: imageAssetManifest.danceStyles.semiClassical,
-    imageAlt: 'Graceful semi-classical dance performance choreographed by Anshi Gupta',
+    imageAlt: 'Dancer in a black and red outfit holding a semi-classical-inspired pose',
     displayOrder: 3,
   },
   {
@@ -47,7 +47,7 @@ export const danceStyles = [
     description:
       'High-energy movement shaped by rhythm, individuality, confidence and musical expression.',
     image: imageAssetManifest.danceStyles.hipHop,
-    imageAlt: 'High-energy Hip-Hop dance performance choreographed by Anshi Gupta',
+    imageAlt: 'Dancer in black holding a strong Hip-Hop pose on stage',
     displayOrder: 4,
   },
   {
@@ -58,7 +58,7 @@ export const danceStyles = [
     description:
       'An expressive dance style centred around dynamic arm movements, musical interpretation, confidence and individuality.',
     image: imageAssetManifest.danceStyles.waacking,
-    imageAlt: 'Expressive Waacking dance performance with dynamic arm movements by Anshi Gupta',
+    imageAlt: 'Dancer in black and white performing an expressive Waacking-style arm pose',
     displayOrder: 5,
   },
 ]

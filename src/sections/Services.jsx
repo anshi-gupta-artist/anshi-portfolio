@@ -6,6 +6,7 @@ import Container from '../components/Container'
 import ImageWithFallback, { MediaPlaceholder } from '../components/ImageWithFallback'
 import { services } from '../data/services'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import { useSingleVideoPlayback } from '../hooks/useSingleVideoPlayback'
 
 /* ─── Scroll to contact with service pre-selection ───────── */
 function navigateToContact(serviceTitle) {
@@ -23,17 +24,18 @@ function navigateToContact(serviceTitle) {
 
 /* ─── Image placeholder colours per service ──────────────── */
 const PLACEHOLDER_ACCENTS = [
-  'rgba(121,45,57,0.25)',   // burgundy — wedding
-  'rgba(167,123,85,0.2)',   // gold — bollywood
-  'rgba(41,35,33,0.4)',     // dark — school
-  'rgba(121,45,57,0.18)',   // burgundy — live show
-  'rgba(167,123,85,0.15)',  // gold — classes
-  'rgba(41,35,33,0.35)',    // dark — music album
-  'rgba(121,45,57,0.2)',    // burgundy — movie
+  'rgba(121,45,57,0.25)',
+  'rgba(167,123,85,0.2)',
+  'rgba(41,35,33,0.4)',
+  'rgba(121,45,57,0.18)',
+  'rgba(167,123,85,0.15)',
+  'rgba(41,35,33,0.35)',
 ]
 
 /* ─── Service card image ──────────────────────────────────── */
 function ServiceImage({ service, index }) {
+  const videoRef = useSingleVideoPlayback()
+
   return (
     <div
       style={{
@@ -45,22 +47,43 @@ function ServiceImage({ service, index }) {
         backgroundColor: 'var(--color-dark)',
       }}
     >
-      <ImageWithFallback
-        src={service.image}
-        alt={service.imageAlt}
-        fallbackLabel={`${service.title} photograph to be added`}
-        fallback={
-          <MediaPlaceholder
-            label="Photograph to be added"
-            accent={PLACEHOLDER_ACCENTS[index % PLACEHOLDER_ACCENTS.length]}
-          />
-        }
-        className="service-img"
-        imageStyle={{
-          objectPosition: 'center',
-          transition: 'transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-        }}
-      />
+      {service.videoSrc ? (
+        <video
+          ref={videoRef}
+          controls
+          playsInline
+          preload="none"
+          poster={service.videoPoster || undefined}
+          aria-label={`${service.title} video`}
+          style={{
+            display: 'block',
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+            backgroundColor: 'var(--color-dark)',
+          }}
+        >
+          <source src={service.videoSrc} type="video/mp4" />
+          Your browser does not support HTML video.
+        </video>
+      ) : (
+        <ImageWithFallback
+          src={service.image}
+          alt={service.imageAlt}
+          fallbackLabel={`${service.title} photograph to be added`}
+          fallback={
+            <MediaPlaceholder
+              label="Photograph to be added"
+              accent={PLACEHOLDER_ACCENTS[index % PLACEHOLDER_ACCENTS.length]}
+            />
+          }
+          className="service-img"
+          imageStyle={{
+            objectPosition: 'center',
+            transition: 'transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+          }}
+        />
+      )}
     </div>
   )
 }
@@ -98,7 +121,7 @@ function ServiceCard({ service, index, featured = false }) {
           style={{
             position: 'absolute',
             inset: 0,
-            transform: !reduced && hovered ? 'scale(1.05)' : 'scale(1)',
+            transform: !service.videoSrc && !reduced && hovered ? 'scale(1.05)' : 'scale(1)',
             transition: 'transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
           }}
         >
@@ -111,11 +134,14 @@ function ServiceCard({ service, index, featured = false }) {
           style={{
             position: 'absolute',
             inset: 0,
-            background: hovered
+            background: service.videoSrc
+              ? 'transparent'
+              : hovered
               ? 'linear-gradient(to top, rgba(32,24,23,0.92) 0%, rgba(32,24,23,0.3) 60%, transparent 100%)'
               : 'linear-gradient(to top, rgba(32,24,23,0.85) 0%, rgba(32,24,23,0.2) 55%, transparent 100%)',
             transition: 'background 0.4s ease',
             zIndex: 1,
+            pointerEvents: 'none',
           }}
         />
 
@@ -345,7 +371,7 @@ function ServicesHeader({ inView, reduced }) {
           maxWidth: '52ch',
         }}
       >
-        Based in Bhopal, Madhya Pradesh, Anshi offers wedding and Sangeet, Bollywood, school, live show, personal class, music album and movie song choreography. Enquiries from nearby cities are welcome.
+        Based in Bhopal, Madhya Pradesh, Anshi offers wedding and Sangeet, Bollywood, school, live show, personal dance classes, movie/music and Zumba choreography. Enquiries from nearby cities are welcome.
       </motion.p>
     </div>
   )
@@ -357,10 +383,10 @@ export default function Services() {
   const [headerRef, headerInView] = useScrollReveal({ threshold: 0.1 })
   const [gridRef,   gridInView]   = useScrollReveal({ threshold: 0.05 })
 
-  // Layout: [2 featured] [3 medium] [2 medium]
+  // Layout: three balanced rows of two cards.
   const featured = services.slice(0, 2)
-  const row2     = services.slice(2, 5)
-  const row3     = services.slice(5, 7)
+  const row2     = services.slice(2, 4)
+  const row3     = services.slice(4, 6)
 
   const cardVariants = (i) => ({
     hidden:  { opacity: 0, y: 32 },
@@ -395,7 +421,7 @@ export default function Services() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
                 gap: '1px',
                 marginBottom: '1px',
                 backgroundColor: 'rgba(222,215,206,0.06)',
@@ -413,7 +439,7 @@ export default function Services() {
               ))}
             </div>
 
-            {/* Row 2 — 3 medium cards */}
+            {/* Row 2 — 2 medium cards */}
             <div
               style={{
                 display: 'grid',
@@ -439,7 +465,7 @@ export default function Services() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
                 gap: '1px',
                 backgroundColor: 'rgba(222,215,206,0.06)',
               }}
@@ -447,11 +473,11 @@ export default function Services() {
               {row3.map((service, i) => (
                 <motion.div
                   key={service.id}
-                  variants={reduced ? {} : cardVariants(i + 5)}
+                  variants={reduced ? {} : cardVariants(i + 4)}
                   initial="hidden"
                   animate={gridInView ? 'visible' : 'hidden'}
                 >
-                  <ServiceCard service={service} index={i + 5} />
+                  <ServiceCard service={service} index={i + 4} />
                 </motion.div>
               ))}
             </div>

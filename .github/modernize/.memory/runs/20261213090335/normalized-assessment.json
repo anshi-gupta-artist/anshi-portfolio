@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "github-copilot-modernization/normalized-assessment",
+  "metadata": {
+    "id": "20261213090335",
+    "runId": "20261213090335",
+    "generatedAt": "2026-12-13T09:04:13.670Z",
+    "analysisStartTime": "2026-12-13T09:03:36.108Z",
+    "analysisEndTime": "2026-12-13T09:04:13.671Z",
+    "status": "completed",
+    "domains": [],
+    "language": "javascript",
+    "intent": {
+      "version": 1,
+      "captured_at": "2026-12-13T09:03:36.108Z",
+      "language": "javascript",
+      "selected_groups": null,
+      "analysis_coverage": "issue-only",
+      "coverage_source": "default"
+    },
+    "totalFindings": 0,
+    "totalActionableFindings": 0,
+    "totalTrackedFindings": 1
+  },
+  "categories": [],
+  "findings": [],
+  "security": []
+}

@@ -2,10 +2,12 @@ import Container from './Container'
 
 const FOOTER_LINKS = [
   { label: 'About',        href: '#about' },
+  { label: 'Dance Styles', href: '#dance-styles' },
   { label: 'Services',     href: '#services' },
-  { label: 'Portfolio',    href: '#portfolio' },
   { label: 'Contact',      href: '#contact' },
 ]
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
   return (
@@ -84,7 +86,7 @@ export default function Footer() {
               letterSpacing: '0.06em',
             }}
           >
-            © {new Date().getFullYear()} Anshi Gupta. All rights reserved.
+            © {CURRENT_YEAR} Anshi Gupta. All rights reserved.
           </span>
         </div>
       </Container>

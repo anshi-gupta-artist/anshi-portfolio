@@ -24,10 +24,11 @@ const ASPECT = {
   large:  '3 / 4',
   wide:   '16 / 9',
   tall:   '2 / 3',
+  portrait: '4 / 5',
   square: '1 / 1',
 }
 
-export default function DanceStyleCard({ style, size = 'square', showDescription = true }) {
+export default function DanceStyleCard({ style, size = 'square', showDescription = true, fillContainer = false }) {
   const [hovered, setHovered] = useState(false)
   const reduced = useReducedMotion()
 
@@ -43,7 +44,8 @@ export default function DanceStyleCard({ style, size = 'square', showDescription
       style={{
         position: 'relative',
         width: '100%',
-        aspectRatio: aspect,
+        height: fillContainer ? '100%' : undefined,
+        aspectRatio: fillContainer ? 'auto' : aspect,
         overflow: 'hidden',
         backgroundColor: 'var(--color-dark)',
         display: 'block',

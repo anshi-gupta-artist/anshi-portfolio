@@ -123,7 +123,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                 top: 0,
                 right: 0,
                 bottom: 0,
-                zIndex: 120,
+                zIndex: 140,
                 width: 'min(320px, 85vw)',
                 backgroundColor: 'var(--color-dark)',
                 display: 'flex',

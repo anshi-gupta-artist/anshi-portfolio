@@ -137,6 +137,7 @@ function GalleryLightbox({ images, activeIndex, onClose, onMove, reducedMotion }
                 alt={image.imageAlt}
                 fallbackLabel={`${image.title || image.category} photograph unavailable`}
                 loading="eager"
+                imageStyle={{ objectFit: 'contain' }}
               />
               {hasMultiple && (
                 <>
@@ -286,11 +287,11 @@ export default function PhotoGallery() {
 
               <motion.div layout className="gallery-grid">
                 <AnimatePresence mode="popLayout" initial={false}>
-                  {visibleImages.map((image, index) => (
+                  {visibleImages.map((image) => (
                     <motion.figure
                       layout
                       key={image.id}
-                      className={`gallery-item gallery-item-${index % 5}`}
+                      className="gallery-item"
                       initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
