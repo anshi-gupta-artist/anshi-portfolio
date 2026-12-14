@@ -8,6 +8,7 @@
     "build": "vite build && node scripts/build-seo-pages.mjs",
     "lint": "oxlint",
     "test:url": "node --test scripts/urlTracking.test.mjs",
+    "test:faq": "node --test scripts/faqImplementation.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

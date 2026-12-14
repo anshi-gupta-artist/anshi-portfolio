@@ -5,11 +5,15 @@ import ScrollToTop from './ScrollToTop'
 import Seo from './Seo'
 import { brand, contactDetails, regionalServiceAreas, siteUrl } from '../data/siteConfig'
 import { getLandingPage } from '../data/landingPages'
+import FaqAccordion from './FaqAccordion'
 
 export default function ServiceLandingPage({ pathname }) {
   const normalized = pathname.replace(/\/+$/, '') || '/'
   const page = getLandingPage(normalized)
   if (!page) return null
+  const faqSlug = normalized.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-')
+  const faqHeadingId = `${faqSlug}-faq-heading`
+  const faqIdPrefix = `${faqSlug}-faq`
 
   const canonical = `${siteUrl}${normalized.slice(1)}/`
   const ogImage = `${siteUrl}images/hero/hero-main-desktop.jpg`
@@ -45,6 +49,20 @@ export default function ServiceLandingPage({ pathname }) {
         },
       })),
   }
+  const faqSchema = page.faq?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: page.faq.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: answer,
+          },
+        })),
+      }
+    : null
 
   return (
     <>
@@ -60,6 +78,14 @@ export default function ServiceLandingPage({ pathname }) {
           __html: JSON.stringify(breadcrumbs).replace(/</g, '\\u003c'),
         }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -116,13 +142,14 @@ export default function ServiceLandingPage({ pathname }) {
             </div>
 
             <div style={{ maxWidth: '820px', borderTop: '1px solid var(--color-border)', paddingTop: '2rem' }}>
-              <h2>Frequently asked questions</h2>
-              {(page.faq || []).map(([question, answer]) => (
-                <article key={question} style={{ marginTop: '1.5rem' }}>
-                  <h3>{question}</h3>
-                  <p style={{ marginTop: '0.75rem' }}>{answer}</p>
-                </article>
-              ))}
+              <h2 id={faqHeadingId}>Frequently asked questions</h2>
+              <div style={{ marginTop: '1.5rem' }}>
+                <FaqAccordion
+                  faqs={(page.faq || []).map(([question, answer]) => ({ question, answer }))}
+                  idPrefix={faqIdPrefix}
+                  headingId={faqHeadingId}
+                />
+              </div>
             </div>
 
             <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '2rem' }}>

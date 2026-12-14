@@ -2,6 +2,25 @@
 
 Audit date: 2026-12-14
 
+## FAQ and AI-search implementation
+
+The homepage and all 12 landing/service routes now contain visible, route-specific FAQ content.
+
+Implementation checks:
+- Native `<details>/<summary>` accordions provide keyboard-accessible expansion.
+- FAQ answers remain in the rendered DOM and are not hidden with CSS or JavaScript-only text.
+- City FAQ questions are unique across all six city pages.
+- No FAQ invents prices, schedules, awards, rankings, experience, reviews or offices.
+- FAQPage JSON-LD is emitted at build time and matches visible FAQ text.
+- Existing Person, WebSite, Service and BreadcrumbList JSON-LD remains intact.
+
+Actual tests:
+- 4 FAQ implementation tests passed.
+- 13 sitemap URLs parsed.
+- 12 landing-route FAQPage blocks parsed.
+- 1 homepage FAQPage block parsed.
+- Mobile browser automation was not available, so responsive FAQ layout was not executed in a browser.
+
 ## Executive result
 
 The implementation is technically coherent and ready for local deployment after the owner completes custom-domain, account and business-information setup. The audit found no remaining thin or duplicate city pages, and no unsupported private-office claims.

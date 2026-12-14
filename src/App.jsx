@@ -10,6 +10,7 @@ import DanceStyles  from './sections/DanceStyles'
 import ClientTestimonials from './sections/ClientTestimonials'
 import PhotoGallery from './sections/PhotoGallery'
 import Contact      from './sections/Contact'
+import HomepageFaq  from './components/HomepageFaq'
 import Seo from './components/Seo'
 import ServiceLandingPage from './components/ServiceLandingPage'
 import NotFoundPage from './components/NotFoundPage'
@@ -46,6 +47,7 @@ export default function App() {
         <DanceStyles />
         <ClientTestimonials />
         <PhotoGallery />
+        <HomepageFaq />
         <Contact />
       </main>
 

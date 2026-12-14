@@ -128,3 +128,22 @@ The final intent cleanup distinguishes the homepage from the Bhopal choreographe
 - Convert large JPEG assets to responsive WebP/AVIF if a visual asset budget is approved.
 
 No deployment, GitHub push, DNS edit or project-identifier change was performed.
+
+## AI search FAQ implementation
+
+- Added a homepage FAQ section with four route-specific facts: Anshi's identity, services, Bhopal base and contact method.
+- Converted all 12 landing-route FAQ sections to accessible native `<details>/<summary>` accordions.
+- Preserved FAQ answers in rendered page content rather than hiding them.
+- Added unique 3-question FAQ sets to the six city pages and the six service/entry/class routes.
+- Added build-time FAQPage JSON-LD for the homepage and all 12 landing routes.
+- FAQPage structured data matches only the visible page FAQ question and answer text.
+- Preserved existing BreadcrumbList, Service and homepage Person/WebSite structured data.
+- Added `scripts/faqImplementation.test.mjs` and `npm run test:faq`.
+
+Validation:
+- FAQ tests: 4 passed.
+- Homepage FAQPage JSON-LD: 1 block.
+- Landing-route FAQPage JSON-LD: 12 blocks.
+- FAQ route JSON-LD parse: passed.
+- City FAQ question uniqueness: passed.
+- Unsupported rank, award and experience claim check: passed.

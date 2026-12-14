@@ -1,5 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { landingPages } from '../src/data/landingPages.js'
+import { homepageFaqs } from '../src/data/faqs.js'
 
 const distDir = path.resolve('dist')
 const siteUrl = 'https://anshi-portfolio.web.app/'
@@ -109,12 +111,46 @@ for (const page of pages) {
       url: siteUrl,
     },
   }
+  const routeData = landingPages[`/${page.route}`]
+  const faqSchema = routeData?.faq?.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: routeData.faq.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: answer,
+          },
+        })),
+      }
+    : null
   html = html.replace(
     '</head>',
-    `<script type="application/ld+json">${JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}</script>\n    <script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script>\n  </head>`,
+    `<script type="application/ld+json">${JSON.stringify(breadcrumbs).replace(/</g, '\\u003c')}</script>\n    <script type="application/ld+json">${JSON.stringify(serviceSchema).replace(/</g, '\\u003c')}</script>\n    ${faqSchema ? `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>\n    ` : ''}</head>`,
   )
 
   const outputDir = path.join(distDir, page.route)
   await mkdir(outputDir, { recursive: true })
   await writeFile(path.join(outputDir, 'index.html'), html)
 }
+
+const homepageFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homepageFaqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer,
+    },
+  })),
+}
+
+const homepageHtml = baseHtml.replace(
+  '</head>',
+  `<script type="application/ld+json">${JSON.stringify(homepageFaqSchema).replace(/</g, '\\u003c')}</script>\n  </head>`,
+)
+await writeFile(indexPath, homepageHtml)
