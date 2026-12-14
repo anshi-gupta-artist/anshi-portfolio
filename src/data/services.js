@@ -14,7 +14,7 @@ export const services = [
       'Creative choreography for school performances, bringing students together through music, coordination and expressive movement.',
     details: [
       'Student group choreography',
-      'Annual day performances',
+      'School and college annual functions',
       'Theme-based dance sequences',
       'Individual and group routines',
       'Stage performance preparation',
@@ -63,19 +63,19 @@ export const services = [
   {
     id: 'personal-dance-classes',
     number: '04',
-    title: 'Personal Dance Classes',
+    title: 'Regular & Private Dance Classes',
     description:
-      'Personalised dance sessions focused on learning, expression, movement and building confidence through dance.',
+      'Regular dance classes and private one-to-one dance lessons for learning movement, expression and confidence in Bhopal.',
     details: [
-      'Individual dance sessions',
-      'Personal choreography',
-      'Song-based learning',
-      'Dance practice',
-      'Performance preparation',
+      'Regular dance classes',
+      'Private one-to-one lessons',
+      'Personal learning goals',
+      'Bollywood dance learning',
+      'Song-based practice',
     ],
     videoSrc: videoAssetManifest.personalClass[0].src,
     videoPoster: videoAssetManifest.personalClass[0].thumbnail,
-    category: 'Classes',
+    category: 'Dance Classes',
     displayOrder: 4,
   },
   {

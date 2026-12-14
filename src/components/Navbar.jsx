@@ -11,6 +11,7 @@ export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false)
   const [menuOpen,    setMenuOpen]    = useState(false)
   const [activeHref,  setActiveHref]  = useState('#')
+  const isHomePage = window.location.pathname === '/'
 
   // Scroll detection
   useEffect(() => {
@@ -74,7 +75,7 @@ export default function Navbar() {
           >
             {/* Wordmark */}
             <a
-              href="#"
+              href="/"
               aria-label="Anshi Gupta — Back to top"
               style={{
                 display: 'flex',
@@ -127,7 +128,7 @@ export default function Navbar() {
                 return (
                   <li key={href}>
                     <a
-                      href={href}
+                      href={isHomePage ? href : `/${href}`}
                       aria-current={isActive ? 'page' : undefined}
                       style={{
                         position: 'relative',

@@ -62,6 +62,8 @@ export default function ImageWithFallback({
   wrapperStyle,
   imageStyle,
   className,
+  width,
+  height,
 }) {
   const sourceKey = `${src || ''}|${mobileSrc || ''}`
   const [imageState, setImageState] = useState({ sourceKey, failed: false, mobileFailed: false })
@@ -105,6 +107,8 @@ export default function ImageWithFallback({
             fetchPriority={fetchPriority}
             onError={handleImageError}
             className={className}
+            width={width}
+            height={height}
             style={{
               width: '100%',
               height: '100%',

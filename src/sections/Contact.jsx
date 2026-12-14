@@ -8,8 +8,8 @@ const ENQUIRY_TYPES = [
   'Wedding / Sangeet Choreography',
   'Bollywood Choreography',
   'School Choreography',
+  'Dance Classes / Private Lessons',
   'Live Show',
-  'Personal Dance Classes',
   'Movie/Music Choreography',
   'Zumba',
   'Other Collaboration',
@@ -34,8 +34,8 @@ function getServiceSelection() {
     if (normalized.includes('wedding')) return 'Wedding / Sangeet Choreography'
     if (normalized.includes('bollywood')) return 'Bollywood Choreography'
     if (normalized.includes('school') || normalized.includes('annual')) return 'School Choreography'
+    if (normalized.includes('dance class') || normalized.includes('private lesson')) return 'Dance Classes / Private Lessons'
     if (normalized.includes('live show')) return 'Live Show'
-    if (normalized.includes('personal') || normalized.includes('class')) return 'Personal Dance Classes'
     if (normalized.includes('movie') || normalized.includes('music') || normalized.includes('film')) {
       return 'Movie/Music Choreography'
     }

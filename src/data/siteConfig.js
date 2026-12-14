@@ -14,7 +14,7 @@ export const brand = {
   tagline: 'Every movement tells a story.',
   roles: 'Choreographer · Dance Artist · Performer',
   intro:
-    'Based in Bhopal, Madhya Pradesh, Anshi Gupta creates choreography for wedding celebrations, Bollywood performances, dance classes and creative collaborations.',
+    'Based in Bhopal, Madhya Pradesh, Anshi Gupta creates choreography for wedding celebrations, Bollywood performances and creative collaborations.',
 }
 
 export const siteUrl = 'https://anshi-portfolio.web.app/'
@@ -37,6 +37,7 @@ export const regionalServiceAreas = {
     { city: 'Jabalpur', region: 'Madhya Pradesh', country: 'India' },
     { city: 'Gwalior', region: 'Madhya Pradesh', country: 'India' },
     { city: 'Jhansi', region: 'Uttar Pradesh', country: 'India' },
+    { city: 'Niwari', region: 'Madhya Pradesh', country: 'India' },
   ],
   description:
     'Based in Bhopal, Madhya Pradesh, Anshi Gupta welcomes choreography enquiries from Bhopal and nearby cities, including Gwalior and Jhansi. Travel and availability can be discussed for each booking.',

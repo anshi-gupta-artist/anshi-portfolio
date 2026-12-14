@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": "dist",
+    "trailingSlash": "always",
     "headers": [
       {
         "source": "/assets/**",
@@ -71,10 +72,120 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/choreographer-bhopal",
+        "destination": "/choreographer-bhopal/",
+        "type": 301
+      },
+      {
+        "source": "/choreographer-indore",
+        "destination": "/choreographer-indore/",
+        "type": 301
+      },
+      {
+        "source": "/choreographer-gwalior",
+        "destination": "/choreographer-gwalior/",
+        "type": 301
+      },
+      {
+        "source": "/choreographer-vidisha",
+        "destination": "/choreographer-vidisha/",
+        "type": 301
+      },
+      {
+        "source": "/choreographer-jhansi",
+        "destination": "/choreographer-jhansi/",
+        "type": 301
+      },
+      {
+        "source": "/choreographer-niwari",
+        "destination": "/choreographer-niwari/",
+        "type": 301
+      },
+      {
+        "source": "/bride-groom-entry-choreography",
+        "destination": "/bride-groom-entry-choreography/",
+        "type": 301
+      },
+      {
+        "source": "/dance-classes-bhopal",
+        "destination": "/dance-classes-bhopal/",
+        "type": 301
+      },
+      {
+        "source": "/wedding-choreographer-bhopal",
+        "destination": "/wedding-choreographer-bhopal/",
+        "type": 301
+      },
+      {
+        "source": "/sangeet-choreographer-bhopal",
+        "destination": "/sangeet-choreographer-bhopal/",
+        "type": 301
+      },
+      {
+        "source": "/haldi-mehendi-choreography",
+        "destination": "/haldi-mehendi-choreography/",
+        "type": 301
+      },
+      {
+        "source": "/school-event-choreographer",
+        "destination": "/school-event-choreographer/",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
-        "source": "**",
+        "source": "/",
         "destination": "/index.html"
+      },
+      {
+        "source": "/choreographer-bhopal/",
+        "destination": "/choreographer-bhopal/index.html"
+      },
+      {
+        "source": "/choreographer-indore/",
+        "destination": "/choreographer-indore/index.html"
+      },
+      {
+        "source": "/choreographer-gwalior/",
+        "destination": "/choreographer-gwalior/index.html"
+      },
+      {
+        "source": "/choreographer-vidisha/",
+        "destination": "/choreographer-vidisha/index.html"
+      },
+      {
+        "source": "/choreographer-jhansi/",
+        "destination": "/choreographer-jhansi/index.html"
+      },
+      {
+        "source": "/choreographer-niwari/",
+        "destination": "/choreographer-niwari/index.html"
+      },
+      {
+        "source": "/bride-groom-entry-choreography/",
+        "destination": "/bride-groom-entry-choreography/index.html"
+      },
+      {
+        "source": "/dance-classes-bhopal/",
+        "destination": "/dance-classes-bhopal/index.html"
+      },
+      {
+        "source": "/wedding-choreographer-bhopal/",
+        "destination": "/wedding-choreographer-bhopal/index.html"
+      },
+      {
+        "source": "/sangeet-choreographer-bhopal/",
+        "destination": "/sangeet-choreographer-bhopal/index.html"
+      },
+      {
+        "source": "/haldi-mehendi-choreography/",
+        "destination": "/haldi-mehendi-choreography/index.html"
+      },
+      {
+        "source": "/school-event-choreographer/",
+        "destination": "/school-event-choreographer/index.html"
       }
     ]
   }

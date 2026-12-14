@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-seo-pages.mjs",
     "lint": "oxlint",
+    "test:url": "node --test scripts/urlTracking.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

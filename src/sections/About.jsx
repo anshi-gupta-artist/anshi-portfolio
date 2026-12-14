@@ -48,6 +48,8 @@ function AboutImage({ inView, reduced }) {
             secondaryAccent="rgba(167,123,85,0.1)"
           />
         }
+        width={853}
+        height={1280}
         imageStyle={{ objectPosition: 'center top' }}
       />
 

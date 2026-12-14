@@ -7,6 +7,7 @@ export default function MobileMenu({ isOpen, onClose }) {
   const closeRef = useRef(null)
   const panelRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
+  const isHomePage = window.location.pathname === '/'
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -177,7 +178,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                   {navLinks.map(({ label, href }) => (
                     <li key={href}>
                       <a
-                        href={href}
+                        href={isHomePage ? href : `/${href}`}
                         onClick={onClose}
                         style={{
                           display: 'block',

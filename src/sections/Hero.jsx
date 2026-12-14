@@ -124,11 +124,13 @@ function HeroBackground({ reducedMotion }) {
           <ImageWithFallback
             src={hero.imageSrc}
             mobileSrc={hero.imageSrcMobile}
-            alt=""
+            alt={hero.imageAlt}
             fallbackLabel="Hero photograph to be added"
             fallback={<HeroPlaceholder />}
             loading="eager"
             fetchPriority="high"
+            width={2200}
+            height={1467}
             wrapperStyle={{ position: 'absolute', inset: 0 }}
             imageStyle={{ objectPosition: hero.imagePosition }}
           />
@@ -149,7 +151,7 @@ function HeroBackground({ reducedMotion }) {
         <ImageWithFallback
           src={hero.imageSrc}
           mobileSrc={hero.imageSrcMobile}
-          alt=""
+          alt={hero.imageAlt}
           fallbackLabel="Hero photograph to be added"
           fallback={<HeroPlaceholder />}
           loading="eager"
@@ -341,7 +343,7 @@ export default function Hero() {
               animate="visible"
               style={{ display: 'block' }}
             >
-              {brand.nameFirst}
+              {brand.name}
             </motion.span>
             <motion.span
               variants={reducedMotion ? {} : fadeUp(0.6)}
@@ -353,7 +355,7 @@ export default function Hero() {
                 WebkitTextStroke: '1px rgba(245,240,232,0.75)',
               }}
             >
-              {brand.nameLast}
+              Choreographer
             </motion.span>
           </h1>
 

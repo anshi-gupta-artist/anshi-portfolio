@@ -1,10 +1,14 @@
 import Container from './Container'
 
 const FOOTER_LINKS = [
-  { label: 'About',        href: '#about' },
-  { label: 'Dance Styles', href: '#dance-styles' },
-  { label: 'Services',     href: '#services' },
-  { label: 'Contact',      href: '#contact' },
+  { label: 'Wedding',      href: '/wedding-choreographer-bhopal' },
+  { label: 'Sangeet',      href: '/sangeet-choreographer-bhopal' },
+  { label: 'Bhopal',       href: '/choreographer-bhopal' },
+  { label: 'Dance Classes', href: '/dance-classes-bhopal' },
+  { label: 'About',        href: '/#about' },
+  { label: 'Dance Styles', href: '/#dance-styles' },
+  { label: 'Services',     href: '/#services' },
+  { label: 'Contact',      href: '/#contact' },
 ]
 
 const CURRENT_YEAR = new Date().getFullYear()

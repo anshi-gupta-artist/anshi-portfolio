@@ -371,7 +371,7 @@ function ServicesHeader({ inView, reduced }) {
           maxWidth: '52ch',
         }}
       >
-        Based in Bhopal, Madhya Pradesh, Anshi offers wedding and Sangeet, Bollywood, school, live show, personal dance classes, movie/music and Zumba choreography. Enquiries from nearby cities are welcome.
+        Based in Bhopal, Madhya Pradesh, Anshi offers wedding and Sangeet, Bollywood, school, live show, movie/music and Zumba choreography. Enquiries from nearby cities are welcome.
       </motion.p>
     </div>
   )

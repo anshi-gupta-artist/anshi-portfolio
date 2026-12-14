@@ -48,12 +48,22 @@ export default function StructuredData() {
     serviceType: service.title,
     description: service.description,
     provider: { '@id': personId },
-    areaServed,
+    areaServed: service.id === 'personal-dance-classes'
+      ? [areaServed[0]]
+      : areaServed,
   }))
+
+  const website = {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}#website`,
+    url: siteUrl,
+    name: 'Anshi Gupta — Choreographer',
+    inLanguage: 'en-IN',
+  }
 
   const structuredData = {
     '@context': 'https://schema.org',
-    '@graph': [person, ...serviceNodes],
+    '@graph': [website, person, ...serviceNodes],
   }
 
   return (
