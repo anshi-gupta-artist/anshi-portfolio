@@ -12,10 +12,13 @@ import PhotoGallery from './sections/PhotoGallery'
 import Contact      from './sections/Contact'
 import HomepageFaq  from './components/HomepageFaq'
 import Seo from './components/Seo'
-import ServiceLandingPage from './components/ServiceLandingPage'
 import NotFoundPage from './components/NotFoundPage'
 import { siteUrl } from './data/siteConfig'
 import { getLandingPage } from './data/landingPages'
+
+const homepageTitle = 'Anshi Gupta | Choreographer, Dance Artist & Dance Classes'
+const homepageDescription =
+  "Explore Anshi Gupta's choreography portfolio, wedding and Sangeet performances, institutional events, bride and groom entries and dance classes in Bhopal."
 
 export default function App() {
   const pathname = window.location.pathname
@@ -25,16 +28,17 @@ export default function App() {
     return <NotFoundPage />
   }
 
+  const route = pathname.replace(/^\/+|\/+$/g, '')
+  const canonical = landingPage ? `${siteUrl}${route}/` : siteUrl
+
   return (
     <>
-      {!landingPage && (
-        <Seo
-          title="Anshi Gupta | Choreographer, Dance Artist & Dance Classes"
-          description="Explore Anshi Gupta's choreography portfolio, wedding and Sangeet performances, institutional events, bride and groom entries and dance classes in Bhopal."
-          canonical={`${siteUrl}`}
-          ogImage={`${siteUrl}images/hero/hero-main-desktop.jpg`}
-        />
-      )}
+      <Seo
+        title={landingPage?.title || homepageTitle}
+        description={landingPage?.description || homepageDescription}
+        canonical={canonical}
+        ogImage={`${siteUrl}images/hero/hero-main-desktop.jpg`}
+      />
       <StructuredData />
       <Navbar />
 
@@ -46,7 +50,6 @@ export default function App() {
         <ClientTestimonials />
         <PhotoGallery />
         <HomepageFaq />
-        {landingPage && <ServiceLandingPage pathname={pathname} />}
         <Contact />
       </main>
 
