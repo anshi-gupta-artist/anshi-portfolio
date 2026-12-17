@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { brand, navLinks } from '../data/siteConfig'
+import { getLandingPage } from '../data/landingPages'
 
 export default function MobileMenu({ isOpen, onClose }) {
   const closeRef = useRef(null)
   const panelRef = useRef(null)
   const prefersReducedMotion = useReducedMotion()
-  const isHomePage = window.location.pathname === '/'
+  const pathname = window.location.pathname
+  const isPortfolioPage = pathname === '/' || Boolean(getLandingPage(pathname))
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -178,7 +180,7 @@ export default function MobileMenu({ isOpen, onClose }) {
                   {navLinks.map(({ label, href }) => (
                     <li key={href}>
                       <a
-                        href={isHomePage ? href : `/${href}`}
+                        href={isPortfolioPage ? href : `/${href}`}
                         onClick={onClose}
                         style={{
                           display: 'block',

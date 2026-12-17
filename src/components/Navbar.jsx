@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react'
 import Container from './Container'
 import MobileMenu from './MobileMenu'
 import { brand, navLinks } from '../data/siteConfig'
+import { getLandingPage } from '../data/landingPages'
 
 const SECTION_IDS = ['about', 'services', 'dance-styles', 'testimonials', 'gallery', 'contact']
 
@@ -11,7 +12,8 @@ export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false)
   const [menuOpen,    setMenuOpen]    = useState(false)
   const [activeHref,  setActiveHref]  = useState('#')
-  const isHomePage = window.location.pathname === '/'
+  const pathname = window.location.pathname
+  const isPortfolioPage = pathname === '/' || Boolean(getLandingPage(pathname))
 
   // Scroll detection
   useEffect(() => {
@@ -128,7 +130,7 @@ export default function Navbar() {
                 return (
                   <li key={href}>
                     <a
-                      href={isHomePage ? href : `/${href}`}
+                      href={isPortfolioPage ? href : `/${href}`}
                       aria-current={isActive ? 'page' : undefined}
                       style={{
                         position: 'relative',

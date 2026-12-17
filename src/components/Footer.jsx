@@ -1,4 +1,5 @@
 import Container from './Container'
+import { getLandingPage } from '../data/landingPages'
 
 const FOOTER_LINKS = [
   { label: 'Wedding',      href: '/wedding-choreographer-bhopal' },
@@ -14,6 +15,9 @@ const FOOTER_LINKS = [
 const CURRENT_YEAR = new Date().getFullYear()
 
 export default function Footer() {
+  const pathname = window.location.pathname
+  const isPortfolioPage = pathname === '/' || Boolean(getLandingPage(pathname))
+
   return (
     <footer
       role="contentinfo"
@@ -59,7 +63,7 @@ export default function Footer() {
               {FOOTER_LINKS.map(({ label, href }) => (
                 <li key={href}>
                   <a
-                    href={href}
+                    href={isPortfolioPage && href.startsWith('/#') ? href.slice(1) : href}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',

@@ -21,22 +21,20 @@ export default function App() {
   const pathname = window.location.pathname
   const landingPage = getLandingPage(pathname)
 
-  if (landingPage) {
-    return <ServiceLandingPage pathname={pathname} />
-  }
-
-  if (pathname !== '/' && pathname !== '') {
+  if (!landingPage && pathname !== '/' && pathname !== '') {
     return <NotFoundPage />
   }
 
   return (
     <>
-      <Seo
-        title="Anshi Gupta | Choreographer, Dance Artist & Dance Classes"
-        description="Explore Anshi Gupta's choreography portfolio, wedding and Sangeet performances, institutional events, bride and groom entries and dance classes in Bhopal."
-        canonical={`${siteUrl}`}
-        ogImage={`${siteUrl}images/hero/hero-main-desktop.jpg`}
-      />
+      {!landingPage && (
+        <Seo
+          title="Anshi Gupta | Choreographer, Dance Artist & Dance Classes"
+          description="Explore Anshi Gupta's choreography portfolio, wedding and Sangeet performances, institutional events, bride and groom entries and dance classes in Bhopal."
+          canonical={`${siteUrl}`}
+          ogImage={`${siteUrl}images/hero/hero-main-desktop.jpg`}
+        />
+      )}
       <StructuredData />
       <Navbar />
 
@@ -48,6 +46,7 @@ export default function App() {
         <ClientTestimonials />
         <PhotoGallery />
         <HomepageFaq />
+        {landingPage && <ServiceLandingPage pathname={pathname} />}
         <Contact />
       </main>
 
