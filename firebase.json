@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": "dist",
-    "trailingSlash": "always",
+    "trailingSlash": true,
     "headers": [
       {
         "source": "/assets/**",
@@ -71,68 +71,6 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
-    ],
-    "redirects": [
-      {
-        "source": "/choreographer-bhopal",
-        "destination": "/choreographer-bhopal/",
-        "type": 301
-      },
-      {
-        "source": "/choreographer-indore",
-        "destination": "/choreographer-indore/",
-        "type": 301
-      },
-      {
-        "source": "/choreographer-gwalior",
-        "destination": "/choreographer-gwalior/",
-        "type": 301
-      },
-      {
-        "source": "/choreographer-vidisha",
-        "destination": "/choreographer-vidisha/",
-        "type": 301
-      },
-      {
-        "source": "/choreographer-jhansi",
-        "destination": "/choreographer-jhansi/",
-        "type": 301
-      },
-      {
-        "source": "/choreographer-niwari",
-        "destination": "/choreographer-niwari/",
-        "type": 301
-      },
-      {
-        "source": "/bride-groom-entry-choreography",
-        "destination": "/bride-groom-entry-choreography/",
-        "type": 301
-      },
-      {
-        "source": "/dance-classes-bhopal",
-        "destination": "/dance-classes-bhopal/",
-        "type": 301
-      },
-      {
-        "source": "/wedding-choreographer-bhopal",
-        "destination": "/wedding-choreographer-bhopal/",
-        "type": 301
-      },
-      {
-        "source": "/sangeet-choreographer-bhopal",
-        "destination": "/sangeet-choreographer-bhopal/",
-        "type": 301
-      },
-      {
-        "source": "/haldi-mehendi-choreography",
-        "destination": "/haldi-mehendi-choreography/",
-        "type": 301
-      },
-      {
-        "source": "/school-event-choreographer",
-        "destination": "/school-event-choreographer/",
-        "type": 301
-      }
     ],
     "rewrites": [
       {
