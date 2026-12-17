@@ -116,13 +116,9 @@ Static route metadata and Service/Breadcrumb JSON-LD are now emitted at build ti
 
 ## Custom domain and hosting
 
-Canonical, sitemap and social metadata currently use `https://anshi-portfolio.web.app/`. This is internally consistent but temporary.
+Canonical, sitemap and social metadata are configured to use `https://choreographybyanshi.com/`.
 
-Before deployment to the custom domain:
-- Confirm `choreographybyanshi.com` is connected to the Firebase project.
-- Confirm HTTPS.
-- Confirm the canonical host form.
-- Update `siteUrl`, homepage metadata, sitemap, robots, JSON-LD and route build script together.
+After deployment, verify the custom domain serves HTTPS and that the sitemap, robots file, JSON-LD and route canonicals are available as configured.
 - Add or verify Firebase subdomain-to-custom-domain redirect rules.
 - Recheck no-trailing-slash redirects on deployed hosting.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anshi-portfolio.web.app/sitemap.xml
+Sitemap: https://choreographybyanshi.com/sitemap.xml

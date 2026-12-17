@@ -17,7 +17,7 @@ export const brand = {
     'Based in Bhopal, Madhya Pradesh, Anshi Gupta creates choreography for wedding celebrations, Bollywood performances and creative collaborations.',
 }
 
-export const siteUrl = 'https://anshi-portfolio.web.app/'
+export const siteUrl = 'https://choreographybyanshi.com/'
 
 export const regionalServiceAreas = {
   primary: {

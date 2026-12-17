@@ -68,8 +68,8 @@ The React unknown-route page is therefore backed by a genuine Firebase static 40
 ## Location coverage decision
 City pages now cover Indore, Gwalior, Vidisha, Jhansi and Niwari because event choreography bookings are confirmed for all six targets. The pages do not claim a local office or studio.
 
-## Custom domain gap
-The temporary canonical host remains `https://anshi-portfolio.web.app/`. It is internally consistent across metadata and sitemap. Do not switch to `https://choreographybyanshi.com` until DNS, Firebase connection and HTTPS are confirmed.
+## Custom domain
+The canonical host is `https://choreographybyanshi.com/`, as provided for the live site. Verify the deployed sitemap, robots file, route canonicals and HTTPS response in Search Console after deployment.
 
 ## React SEO limitation
 No server-side or framework-level prerender of visible route content is present. Route metadata now exists in build-time route HTML, but primary visible content still depends on JavaScript. Google should execute React, but social crawlers and crawlers with limited JavaScript support may not receive visible page content. A full prerender or framework migration should be considered if URL Inspection evidence shows route content is not rendered consistently.

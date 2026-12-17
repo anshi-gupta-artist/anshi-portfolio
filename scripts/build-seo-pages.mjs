@@ -4,7 +4,7 @@ import { landingPages } from '../src/data/landingPages.js'
 import { homepageFaqs } from '../src/data/faqs.js'
 
 const distDir = path.resolve('dist')
-const siteUrl = 'https://anshi-portfolio.web.app/'
+const siteUrl = 'https://choreographybyanshi.com/'
 const indexPath = path.join(distDir, 'index.html')
 const baseHtml = await readFile(indexPath, 'utf8')
 
